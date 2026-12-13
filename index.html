@@ -2,7 +2,7 @@
 <html lang="el" dir="ltr">
 <head>
 <meta charset="utf-8">
-<!-- Σοφία του Κόσμου · Christos S Magides · Έκδοση 02-12-2026 13:30 · All rights reserved -->
+<!-- Σοφία του Κόσμου · Christos S Magides · Έκδοση 12-12-2026 20:55 · All rights reserved -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="author" content="Christos S Magides">
 <meta name="description" content="Wisdom of the World – a proverb a day from every corner of the Earth, a calm breath, eight gentle games and a smile. Free, no sign-up.">
@@ -61,6 +61,7 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;padding:8px 16
 .sky{width:100%;flex:1;min-height:340px;border-radius:26px;background:linear-gradient(180deg,#bfe3f2,#e8f6ee);display:flex;flex-direction:column;align-items:center;justify-content:center;margin-top:6px;overflow:hidden}
 .ball{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#7cc4de 55%,#1f6f8b);transform:scale(.6);transition:transform 4s ease-in-out;box-shadow:0 0 50px rgba(31,111,139,.35)}
 .ball.in{transform:scale(1.25)}
+.binfo{font-size:1.2rem;line-height:1.5;color:#1f4f63;background:#fff;border-radius:18px;padding:12px 16px;margin:10px 0 4px;text-align:center;box-shadow:0 2px 8px rgba(31,79,99,.12)}
 .word{font-size:1.9rem;font-weight:700;margin-top:46px;min-height:1.4em;color:#1f4f63}
 /* μενού παιχνιδιών */
 #gmenu{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
@@ -144,8 +145,10 @@ main{min-height:0;overflow:hidden;padding:4px 12px 8px;position:relative}
 .card .orig{font-size:calc(var(--fs)*1.1rem);margin-top:12px}
 .card .jsay{font-size:calc(var(--fs)*1.5rem)}
 .card .punch{font-size:calc(var(--fs)*1.55rem);margin-top:14px;padding:12px}
-.sky{min-height:0;margin-top:0}
+.sky{min-height:190px;margin-top:0}
 .word{margin-top:30px}
+.ball{flex-shrink:0}
+@media (max-height:700px){.binfo{font-size:1.02rem;line-height:1.4;padding:8px 12px;margin:8px 0 2px}.ball{width:110px;height:110px}.word{margin-top:22px;font-size:1.6rem}}
 #gmenu{flex:1;min-height:0;grid-auto-rows:1fr;gap:10px}
 #gmenu button{padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
 #gmenu .i{font-size:2.3rem}
@@ -275,6 +278,7 @@ main{overflow-y:auto}
       <div class="ball" id="ball"></div>
       <div class="word" id="word" aria-live="polite"></div>
     </div>
+    <p class="binfo" id="binfo"></p>
     <div class="row">
       <button class="btn b3" id="start"></button>
       <button class="btn mini" id="sound" aria-label="Sound">🔊</button>
@@ -365,58 +369,66 @@ main{overflow-y:auto}
 <footer translate="no">© 2026 Christos S Magides · <a href="#" id="grapse"></a> · <span id="ver"></span></footer>
 
 <script>
-/* ===== Σοφία του Κόσμου — έκδοση 02-12-2026 13:30 ===== */
+/* ===== Σοφία του Κόσμου — έκδοση 12-12-2026 20:55 ===== */
 (function(){
 "use strict";
-var VERSION="02-12-2026 13:30";
+var VERSION="12-12-2026 20:55";
 
 /* ---------- Γλώσσες ---------- */
 var LANGS={el:"Ελληνικά",en:"English",es:"Español",fr:"Français",de:"Deutsch",zh:"中文",ar:"العربية",ru:"Русский"};
 var UI={
 el:{title:"Σοφία του Κόσμου",wisdom:"Σοφία",breath:"Ανάσα",game:"Παιχνίδια",prev:"Προηγούμενη",next:"Επόμενη",search:"Αναζήτηση παροιμίας ή χώρας",
  share:"💌 Στείλε το σε έναν φίλο",copy:"Αντιγραφή",more:"Περισσότερα",copied:"Αντιγράφηκε. Επικόλλησέ το σε ένα μήνυμα.",
+ binfo:"Η αργή, ήρεμη αναπνοή βοηθά την καρδιά να ησυχάσει και τον νου να καθαρίσει. Κάθισε άνετα και άφησε τους ώμους να χαλαρώσουν. Όταν ο κύκλος μεγαλώνει, πάρε ανάσα από τη μύτη. Όταν μικραίνει, άφησέ την να βγει αργά από το στόμα.",
  start:"▶️ Ανάσα ηρεμίας",stop:"⏹ Σταμάτα",inn:"Εισπνοή",out:"Εκπνοή",done:"Ωραία. Καλή συνέχεια!",ver:"Έκδοση",
  write:"Γράψε μου",subj:"Μήνυμα από",hello:"Γεια σας κ. Χρίστο,",level:"Επίπεδο",won:"Μπράβο!",draw:"Ισοπαλία",lost:"Δοκίμασε ξανά",
  g:{odd:"Βρες το διαφορετικό",miss:"Τι λείπει;",mem:"Ζευγάρια",g2048:"2048",puz:"Παζλ με αριθμούς",ttt:"Τρίλιζα",sim:"Κοίτα και επανάλαβε",sud:"Σουντόκου"},
  h:{odd:"Βρες αυτό που διαφέρει",miss:"Τι λείπει από τη δεύτερη εικόνα;",mem:"Βρες τα ίδια ζευγάρια",g2048:"Σύρε και ένωσε τους ίδιους αριθμούς",puz:"Βάλε τους αριθμούς στη σειρά",ttt:"Κάνε τρία στη σειρά",sim:"Κοίτα τη σειρά και επανάλαβέ τη",sud:"Κάθε αριθμός μία φορά σε γραμμή, στήλη και τετράγωνο"}},
 en:{title:"Wisdom of the World",wisdom:"Wisdom",breath:"Breath",game:"Games",prev:"Previous",next:"Next",search:"Search a proverb or country",
  share:"💌 Send it to a friend",copy:"Copy",more:"More",copied:"Copied. Paste it into a message.",
+ binfo:"Slow, calm breathing helps the heart settle and the mind clear. Sit comfortably and let your shoulders relax. When the circle grows, breathe in through your nose. When it shrinks, breathe out slowly through your mouth.",
  start:"▶️ Calm breath",stop:"⏹ Stop",inn:"Breathe in",out:"Breathe out",done:"Well done. Have a good day!",ver:"Version",
  write:"Write to me",subj:"Message from",hello:"Hello Mr Christos,",level:"Level",won:"Well done!",draw:"Draw",lost:"Try again",
  g:{odd:"Find the odd one",miss:"What is missing?",mem:"Pairs",g2048:"2048",puz:"Number puzzle",ttt:"Tic-tac-toe",sim:"Watch and repeat",sud:"Sudoku"},
  h:{odd:"Find the one that is different",miss:"What is missing from the second picture?",mem:"Find the matching pairs",g2048:"Swipe and join the same numbers",puz:"Put the numbers in order",ttt:"Make three in a row",sim:"Watch the order and repeat it",sud:"Each number once in every row, column and box"}},
 es:{title:"Sabiduría del Mundo",wisdom:"Sabiduría",breath:"Respira",game:"Juegos",prev:"Anterior",next:"Siguiente",search:"Buscar un proverbio o país",
  share:"💌 Envíalo a un amigo",copy:"Copiar",more:"Más",copied:"Copiado. Pégalo en un mensaje.",
+ binfo:"La respiración lenta y tranquila ayuda a que el corazón se calme y la mente se aclare. Siéntate cómodamente y relaja los hombros. Cuando el círculo crece, inhala por la nariz. Cuando se encoge, exhala despacio por la boca.",
  start:"▶️ Respiración de calma",stop:"⏹ Parar",inn:"Inhala",out:"Exhala",done:"Muy bien. ¡Que tengas un buen día!",ver:"Versión",
  write:"Escríbame",subj:"Mensaje desde",hello:"Hola Sr. Christos,",level:"Nivel",won:"¡Muy bien!",draw:"Empate",lost:"Inténtalo de nuevo",
  g:{odd:"Encuentra el diferente",miss:"¿Qué falta?",mem:"Parejas",g2048:"2048",puz:"Puzle de números",ttt:"Tres en raya",sim:"Mira y repite",sud:"Sudoku"},
  h:{odd:"Encuentra el que es diferente",miss:"¿Qué falta en la segunda imagen?",mem:"Encuentra las parejas iguales",g2048:"Desliza y une los números iguales",puz:"Pon los números en orden",ttt:"Haz tres en raya",sim:"Mira el orden y repítelo",sud:"Cada número una vez en cada fila, columna y cuadro"}},
 fr:{title:"Sagesse du Monde",wisdom:"Sagesse",breath:"Souffle",game:"Jeux",prev:"Précédent",next:"Suivant",search:"Chercher un proverbe ou un pays",
  share:"💌 Envoie-le à un ami",copy:"Copier",more:"Plus",copied:"Copié. Colle-le dans un message.",
+ binfo:"Une respiration lente et calme aide le cœur à s'apaiser et l'esprit à s'éclaircir. Assieds-toi confortablement et relâche les épaules. Quand le cercle grandit, inspire par le nez. Quand il rétrécit, expire lentement par la bouche.",
  start:"▶️ Respiration calme",stop:"⏹ Arrêter",inn:"Inspire",out:"Expire",done:"Très bien. Bonne journée !",ver:"Version",
  write:"Écrivez-moi",subj:"Message de",hello:"Bonjour M. Christos,",level:"Niveau",won:"Bravo !",draw:"Égalité",lost:"Essaie encore",
  g:{odd:"Trouve l'intrus",miss:"Qu'est-ce qui manque ?",mem:"Paires",g2048:"2048",puz:"Puzzle de nombres",ttt:"Morpion",sim:"Regarde et répète",sud:"Sudoku"},
  h:{odd:"Trouve celui qui est différent",miss:"Qu'est-ce qui manque dans la deuxième image ?",mem:"Trouve les paires identiques",g2048:"Glisse et réunis les mêmes nombres",puz:"Mets les nombres dans l'ordre",ttt:"Aligne trois symboles",sim:"Regarde l'ordre et répète-le",sud:"Chaque chiffre une fois par ligne, colonne et carré"}},
 de:{title:"Weisheit der Welt",wisdom:"Weisheit",breath:"Atem",game:"Spiele",prev:"Zurück",next:"Weiter",search:"Sprichwort oder Land suchen",
  share:"💌 An einen Freund senden",copy:"Kopieren",more:"Mehr",copied:"Kopiert. Füge es in eine Nachricht ein.",
+ binfo:"Langsames, ruhiges Atmen hilft dem Herzen, zur Ruhe zu kommen, und dem Kopf, klar zu werden. Setz dich bequem hin und lass die Schultern locker. Wenn der Kreis wächst, atme durch die Nase ein. Wenn er kleiner wird, atme langsam durch den Mund aus.",
  start:"▶️ Ruhiger Atem",stop:"⏹ Stopp",inn:"Einatmen",out:"Ausatmen",done:"Sehr gut. Einen schönen Tag!",ver:"Version",
  write:"Schreiben Sie mir",subj:"Nachricht von",hello:"Guten Tag Herr Christos,",level:"Stufe",won:"Sehr gut!",draw:"Unentschieden",lost:"Versuch es noch einmal",
  g:{odd:"Finde das Andere",miss:"Was fehlt?",mem:"Paare",g2048:"2048",puz:"Zahlenpuzzle",ttt:"Tic-Tac-Toe",sim:"Schau und wiederhole",sud:"Sudoku"},
  h:{odd:"Finde das, was anders ist",miss:"Was fehlt im zweiten Bild?",mem:"Finde die gleichen Paare",g2048:"Wische und verbinde gleiche Zahlen",puz:"Bringe die Zahlen in die richtige Reihenfolge",ttt:"Bilde drei in einer Reihe",sim:"Merke dir die Reihenfolge und wiederhole sie",sud:"Jede Zahl einmal in jeder Zeile, Spalte und jedem Kasten"}},
 zh:{title:"世界的智慧",wisdom:"智慧",breath:"呼吸",game:"游戏",prev:"上一句",next:"下一句",search:"搜索谚语或国家",
  share:"💌 发给朋友",copy:"复制",more:"更多",copied:"已复制，请粘贴到消息中。",
+ binfo:"缓慢而平静的呼吸，能让心跳平稳、头脑清晰。舒服地坐好，放松双肩。圆圈变大时，用鼻子吸气；圆圈变小时，用嘴慢慢呼气。",
  start:"▶️ 宁静的呼吸",stop:"⏹ 停止",inn:"吸气",out:"呼气",done:"很好，祝你一天顺利！",ver:"版本",
  write:"给我写信",subj:"来自以下页面的留言",hello:"您好，Christos 先生：",level:"级别",won:"太好了！",draw:"平局",lost:"再试一次",
  g:{odd:"找不同",miss:"少了什么？",mem:"配对",g2048:"2048",puz:"数字拼图",ttt:"井字棋",sim:"看一看，跟着做",sud:"数独"},
  h:{odd:"找出不一样的那一个",miss:"第二幅图少了什么？",mem:"找出相同的一对",g2048:"滑动，把相同的数字合在一起",puz:"把数字按顺序排好",ttt:"连成三个一排",sim:"记住顺序，再重复一遍",sud:"每行、每列、每个方格里，每个数字只出现一次"}},
 ar:{title:"حكمة العالم",wisdom:"حكمة",breath:"تنفّس",game:"ألعاب",prev:"السابق",next:"التالي",search:"ابحث عن مثل أو بلد",
  share:"💌 أرسله إلى صديق",copy:"نسخ",more:"المزيد",copied:"تم النسخ. الصقه في رسالة.",
+ binfo:"التنفّس البطيء الهادئ يساعد القلب على السكون والذهن على الصفاء. اجلس براحة وأرخِ كتفيك. عندما تكبر الدائرة، استنشق من أنفك. وعندما تصغر، أخرج الهواء ببطء من فمك.",
  start:"▶️ نَفَس هادئ",stop:"⏹ إيقاف",inn:"شهيق",out:"زفير",done:"أحسنت. يومًا سعيدًا!",ver:"الإصدار",
  write:"راسلني",subj:"رسالة من",hello:"مرحباً سيد خريستوس،",level:"المستوى",won:"أحسنت!",draw:"تعادل",lost:"حاول مرة أخرى",
  g:{odd:"ابحث عن المختلف",miss:"ما الناقص؟",mem:"أزواج",g2048:"2048",puz:"لغز الأرقام",ttt:"إكس أو",sim:"انظر وكرّر",sud:"سودوكو"},
  h:{odd:"ابحث عن العنصر المختلف",miss:"ما الذي ينقص الصورة الثانية؟",mem:"ابحث عن الأزواج المتطابقة",g2048:"اسحب واجمع الأرقام المتشابهة",puz:"رتّب الأرقام بالتسلسل",ttt:"كوّن ثلاثة في صف",sim:"انظر إلى الترتيب ثم كرّره",sud:"كل رقم مرة واحدة في كل صف وعمود ومربع"}},
 ru:{title:"Мудрость мира",wisdom:"Мудрость",breath:"Дыхание",game:"Игры",prev:"Назад",next:"Далее",search:"Поиск пословицы или страны",
  share:"💌 Отправить другу",copy:"Копировать",more:"Ещё",copied:"Скопировано. Вставьте в сообщение.",
+ binfo:"Медленное спокойное дыхание помогает сердцу успокоиться, а уму — проясниться. Сядь удобно и расслабь плечи. Когда круг растёт, вдохни через нос. Когда он уменьшается, медленно выдохни через рот.",
  start:"▶️ Спокойное дыхание",stop:"⏹ Стоп",inn:"Вдох",out:"Выдох",done:"Хорошо. Доброго дня!",ver:"Версия",
  write:"Напишите мне",subj:"Сообщение из",hello:"Здравствуйте, господин Христос!",level:"Уровень",won:"Молодец!",draw:"Ничья",lost:"Попробуй ещё раз",
  g:{odd:"Найди отличие",miss:"Чего не хватает?",mem:"Пары",g2048:"2048",puz:"Пятнашки",ttt:"Крестики-нолики",sim:"Смотри и повторяй",sud:"Судоку"},
@@ -1268,7 +1280,7 @@ function setLang(l){
   $("ghow").textContent=t.how;$("mok").textContent=t.ok;
   $("prev").textContent=(rtl?"➡️ ":"⬅️ ")+t.prev;$("next").textContent=t.next+(rtl?" ⬅️":" ➡️");
   $("q").placeholder="🔍 "+t.search;$("share").textContent=t.share;
-  $("start").textContent=running?t.stop:t.start;
+  $("start").textContent=running?t.stop:t.start;$("binfo").textContent=t.binfo||"";
   $("gback").textContent=rtl?"▶":"◀";
   $("grapse").textContent="✏️ "+t.write;$("ver").textContent=t.ver+" "+VERSION;
   $("lang").value=lang;
